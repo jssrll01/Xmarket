@@ -37,7 +37,7 @@ import { safeUrl } from '../lib/secure';
 // Keeps data layer untouched; edit here to change slide copy.
 const BANNER_META = [
   { title: 'Mega Deals Week', sub: 'Up to 70% off across all categories', cta: 'Shop Now' },
-  { title: 'Free Shipping', sub: 'On orders over ' + money(500) + ' nationwide', cta: 'Learn More' },
+  { title: 'Instant Downloads', sub: 'Pay with Xwallet and download right away', cta: 'Browse files' },
   { title: 'New Arrivals', sub: 'Fresh drops every Friday', cta: 'Explore' },
 ];
 

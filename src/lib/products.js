@@ -5,6 +5,8 @@ export async function fetchProducts() {
   const { data, error } = await supabase
     .from('products')
     .select('*')
+    .eq('kind', 'digital')
+    .eq('archived', false)
     .order('created_at', { ascending: false });
 
   if (error) {

@@ -39,6 +39,7 @@ import Notifications from './pages/Notifications';
 import CustomerService from './pages/CustomerService';
 import Help from './pages/Help';
 import HelpArticle from './pages/help/HelpArticle';
+import MyDownloads from './pages/MyDownloads';
 import More from './pages/More';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
@@ -163,6 +164,7 @@ function Router() {
         <Route path="/customer-service" element={<CustomerService />} />
         <Route path="/help" element={<Help />} />
         <Route path="/help/:slug" element={<HelpArticle />} />
+        <Route path="/downloads" element={<MyDownloads />} />
         <Route path="/more" element={<More />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/signup" element={<SignUp />} />

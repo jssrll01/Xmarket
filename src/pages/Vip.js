@@ -2,7 +2,7 @@ import { money, symbol, amount } from '../lib/currency';
 import React, { useEffect, useState } from 'react';
 import { ListRowsSkeleton, CardListSkeleton } from '../components/Skeleton';
 import { useNavigate } from 'react-router-dom';
-import { Crown, Truck, Headset, Sparkles, MessageCircle, Wallet, ShieldCheck, Clock } from 'lucide-react';
+import { Crown, Headset, Sparkles, MessageCircle, Wallet, ShieldCheck, Clock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { fetchWallet } from '../lib/xwallet';
 import { useVip, purchaseVip, fetchVipHistory, VIP_PRICE, VIP_DAYS } from '../lib/vip';
@@ -14,7 +14,6 @@ const peso = (n) => money(n, 'fixed');
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 const PERKS = [
-  { icon: Truck, title: 'Unlimited Free Shipping', desc: 'Shop more without worrying about shipping fees.', live: true },
   { icon: Headset, title: 'Priority Customer Support', desc: 'Get faster assistance whenever you need help.' },
   { icon: Sparkles, title: 'Priority Access to Customer Campaigns', desc: 'Get early access to exclusive promotions and campaigns.' },
   { icon: Crown, title: 'Exclusive VIP Profile Badge', desc: 'Show your VIP status throughout XMARKET.', live: true },

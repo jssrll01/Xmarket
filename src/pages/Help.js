@@ -1,7 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Search, X, ChevronDown, MessageCircle, HelpCircle, Package, Wallet, RotateCcw, Ticket, Flag, Bug } from 'lucide-react';
+import { ArrowLeft, Search, X, ChevronDown, MessageCircle, HelpCircle, Package, Wallet, Ticket, Flag, Bug } from 'lucide-react';
 import { useCfg, loadHelp } from '../lib/cfg';
+
+const HIDDEN_TOPICS = ['Shop on XMARKET', 'Orders', 'Shipping & Delivery', 'Payments', 'Vouchers & Promotions', 'Voucher & Promotions', 'Returns & Refunds', 'Returns & Refund', 'General'];
 
 const CATEGORIES_FALLBACK = [
   { name: 'Shop on XMARKET', items: [
@@ -206,7 +208,7 @@ function CategoryBlock({ category, search, isOpen, onToggle }) {
 
 export default function Help() {
   const navigate = useNavigate();
-  const CATEGORIES = useCfg(loadHelp, CATEGORIES_FALLBACK);
+  const CATEGORIES = useCfg(loadHelp, CATEGORIES_FALLBACK).filter((c) => !HIDDEN_TOPICS.includes(c.name));
   const goBackSafe = () => {
     const idx = window.history.state?.idx ?? 0;
     if (idx > 0) navigate(-1);
@@ -260,7 +262,7 @@ export default function Help() {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10, marginBottom: 20 }}>
-            {[['My orders', '/orders', Package], ['Xwallet', '/xwallet', Wallet], ['Returns', '/returns', RotateCcw], ].map(([label, to, Icon]) => (
+            {[['My orders', '/orders', Package], ['Xwallet', '/xwallet', Wallet], ].map(([label, to, Icon]) => (
               <button key={label} className="card" onClick={() => navigate(to)}
                 style={{ padding: 14, display: 'flex', alignItems: 'center', gap: 10, color: 'var(--text)', fontWeight: 700, fontSize: 13.5, textAlign: 'left' }}>
                 <Icon size={18} color="var(--primary)" /> {label}

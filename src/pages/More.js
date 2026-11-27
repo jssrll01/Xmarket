@@ -1,10 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, FileText, ChevronRight, HelpCircle, Headphones, Flag, Bug, Package, Store, ShieldAlert, Gift, Coins, Settings } from 'lucide-react';
+import { ArrowLeft, Download, ChevronRight, HelpCircle, Headphones, Flag, Bug, Package, Store, ShieldAlert, Gift, Settings } from 'lucide-react';
 
 export default function More() {
   const navigate = useNavigate();
   const sections = [
+    { title: 'My Library', items: [
+      { label: 'My Downloads', hint: 'Files you bought, ready to download', path: '/downloads', icon: Download },
+    ]},
     { title: 'Help & Support', items: [
       { label: 'Help Center', hint: 'Guides and answers to common questions', path: '/help', icon: HelpCircle },
       { label: 'Customer Service', hint: 'Talk to our support team', path: '/customer-service', icon: Headphones },
@@ -19,18 +22,7 @@ export default function More() {
     ]},
     { title: 'Rewards & Preferences', items: [
       { label: 'Loyalty Points', path: '/rewards', icon: Gift },
-      { label: 'Coins & Cashback', path: '/coins', icon: Coins },
       { label: 'Settings', path: '/settings', icon: Settings },
-    ]},
-    { title: 'Policies & Terms', items: [
-      { label: 'Terms of Service', path: '/terms', icon: FileText },
-      { label: 'Privacy Policy', path: '/privacy', icon: FileText },
-      { label: 'Refund & Return Policy', path: '/refund', icon: FileText },
-      { label: 'XMARKET Mall Terms', path: '/mall', icon: FileText },
-      { label: 'Advertising Policy', path: '/advertising', icon: FileText },
-      { label: 'Off-Platform Advertising Terms', path: '/off-platform-ads', icon: FileText },
-      { label: 'Coins & Cashback Terms', path: '/coins', icon: FileText },
-      { label: 'Mega Discount Voucher Terms', path: '/mega-voucher', icon: FileText },
     ]},
   ];
   const goBackSafe = () => {
