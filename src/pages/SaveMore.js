@@ -21,7 +21,7 @@ export default function SaveMore() {
 
   useEffect(() => {
     supabase.from('products')
-      .select('*')
+      .select('*').eq('archived', false)
       .eq('save_more', true)
       .order('created_at', { ascending: false })
       .limit(80)

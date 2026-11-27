@@ -15,8 +15,8 @@ export default function EmbedProduct() {
   useEffect(() => {
     let alive = true;
     (async () => {
-      let r = await supabase.from('products').select(COLS + ',compare_at_price').eq('id', id).maybeSingle();
-      if (r.error) r = await supabase.from('products').select(COLS).eq('id', id).maybeSingle();
+      let r = await supabase.from('products').select(COLS + ',compare_at_price').eq('archived', false).eq('id', id).maybeSingle();
+      if (r.error) r = await supabase.from('products').select(COLS).eq('archived', false).eq('id', id).maybeSingle();
       if (alive) setP(r.data || null);
     })();
     return () => { alive = false; };

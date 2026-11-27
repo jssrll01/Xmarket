@@ -14,7 +14,7 @@ export default function Xmall() {
   const [q, setQ] = useState('');
 
   useEffect(() => {
-    supabase.from('products').select('*').eq('store', 'XMALL')
+    supabase.from('products').select('*').eq('archived', false).eq('store', 'XMALL')
       .order('created_at', { ascending: false })
       .then(({ data }) => { setProducts(data || []); setLoading(false); });
   }, []);

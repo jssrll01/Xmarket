@@ -168,13 +168,13 @@ export default [
     id: 'navigation_shipping',
     keywords: ['shipping help', 'shipping information', 'delivery help', 'shipping center'],
     answer: "Open Shipping Help for information about shipping options, delivery fees, tracking, couriers, delivery problems, damaged packages, and other shipping concerns.",
-    links: [{ label: 'Shipping Help', to: '/help/shipping' }],
+    links: [],
   },
   {
     id: 'navigation_returns',
     keywords: ['returns', 'refunds', 'return help', 'refund help'],
     answer: "Open Returns & Refunds for information about requesting returns, refund eligibility, return shipping, damaged or incorrect items, and refund processing.",
-    links: [{ label: 'Returns & Refunds', to: '/help/returns' }],
+    links: [],
   },
   {
     id: 'navigation_payments',

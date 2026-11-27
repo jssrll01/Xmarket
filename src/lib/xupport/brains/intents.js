@@ -153,19 +153,19 @@ export default [
     id: 'intent_order_tracking',
     keywords: ['track order', 'tracking', 'track package', 'where is package', 'parcel tracking', 'nasaan parcel', 'nasaan package', 'tracking number', 'track ko order ko', 'delivery tracking'],
     answer: "Open your order to view available tracking information and the latest shipment status.",
-    links: [{ label: 'My Orders', to: '/orders' }, { label: 'Shipping Help', to: '/help/shipping' }],
+    links: [{ label: 'My Orders', to: '/orders' }],
   },
   {
     id: 'intent_shipping',
     keywords: ['shipping', 'delivery', 'shipping fee', 'delivery fee', 'how much shipping', 'how long delivery', 'shipping options', 'magkano shipping', 'delivery fee magkano', 'paano delivery'],
     answer: "Shipping information, available delivery options, estimated delivery information, and applicable fees are shown during the shopping and checkout process when available.",
-    links: [{ label: 'Shipping Help', to: '/help/shipping' }],
+    links: [],
   },
   {
     id: 'intent_shipping_delay',
     keywords: ['late delivery', 'delivery delayed', 'shipping delayed', 'parcel late', 'package late', 'bakit late', 'late na parcel', 'matagal delivery', 'delayed order', 'where is my parcel'],
     answer: "Check the latest tracking status first. If tracking has not updated or the delivery appears significantly delayed, contact the seller, courier, or XMARKET Support as appropriate.",
-    links: [{ label: 'Shipping Help', to: '/help/shipping' }],
+    links: [],
   },
   {
     id: 'intent_address',
@@ -177,13 +177,13 @@ export default [
     id: 'intent_return',
     keywords: ['return', 'return item', 'return product', 'how to return', 'send back item', 'paano mag return', 'ibalik item', 'gusto ko ibalik', 'return order', 'product return'],
     answer: "If an order is eligible for return, open the order and follow the available return instructions. Return eligibility depends on the applicable conditions and timeframe.",
-    links: [{ label: 'Returns & Refunds', to: '/help/returns' }],
+    links: [],
   },
   {
     id: 'intent_refund',
     keywords: ['refund', 'get refund', 'refund status', 'where is my refund', 'refund not received', 'paano refund', 'refund ko', 'nasaan refund', 'ibalik pera', 'refund please'],
     answer: "Check the order's return or refund status first. If a refund has been approved but has not arrived within the expected processing period, contact Support.",
-    links: [{ label: 'Returns & Refunds', to: '/help/returns' }],
+    links: [],
   },
   {
     id: 'intent_voucher',
@@ -273,7 +273,7 @@ export default [
     id: 'intent_shipping_help',
     keywords: ['shipping help', 'delivery help', 'shipping guide', 'delivery guide', 'shipping question', 'shipping problem', 'tulong sa shipping', 'help sa delivery', 'shipping concern', 'delivery concern'],
     answer: "The Shipping Help Center covers delivery options, shipping fees, tracking, delays, failed deliveries, damaged packages, and other shipping concerns.",
-    links: [{ label: 'Shipping Help', to: '/help/shipping' }],
+    links: [],
   },
   {
     id: 'intent_page_help',

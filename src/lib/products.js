@@ -46,7 +46,7 @@ export async function fetchProducts() {
 
 export async function fetchProductById(id) {
   // id may be a legacy numeric id or a UUID; try both.
-  let query = supabase.from('products').select('*');
+  let query = supabase.from('products').select('*').eq('archived', false);
   if (/^\d+$/.test(String(id))) {
     query = query.eq('legacy_id', Number(id));
   } else {
@@ -58,7 +58,7 @@ export async function fetchProductById(id) {
 }
 
 export async function fetchRelatedProducts(category, excludeId, limit = 8) {
-  let query = supabase.from('products').select('*').limit(limit + 1);
+  let query = supabase.from('products').select('*').eq('archived', false).limit(limit + 1);
   if (category) query = query.eq('category', category);
   const { data, error } = await query;
   if (error) return [];

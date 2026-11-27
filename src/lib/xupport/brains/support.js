@@ -42,13 +42,13 @@ export default [
     id: 'contact_shipping_issue',
     keywords: ['contact support about shipping', 'shipping support request', 'delivery complaint', 'shipping complaint'],
     answer: "For shipping concerns, include the order number, available tracking information, and a description of the delivery problem.",
-    links: [{ label: 'Shipping Help', to: '/help/shipping' }, { label: 'Contact Support', to: '/help/contact' }],
+    links: [{ label: 'Contact Support', to: '/help/contact' }],
   },
   {
     id: 'contact_return_issue',
     keywords: ['contact support about return', 'return support request', 'refund complaint', 'return complaint'],
     answer: "For return or refund concerns, provide the order number, reason for the request, relevant return information, and supporting evidence when available.",
-    links: [{ label: 'Returns & Refunds', to: '/help/returns' }, { label: 'Contact Support', to: '/help/contact' }],
+    links: [{ label: 'Contact Support', to: '/help/contact' }],
   },
   {
     id: 'contact_seller_issue',
@@ -300,13 +300,13 @@ export default [
     id: 'escalation_refund',
     keywords: ['escalate refund', 'refund support', 'refund not received support', 'refund unresolved'],
     answer: "If a refund remains unresolved after checking the order and refund information, contact Support with the order number, refund details, and relevant payment information.",
-    links: [{ label: 'Returns & Refunds', to: '/help/returns' }, { label: 'Contact Support', to: '/help/contact' }],
+    links: [{ label: 'Contact Support', to: '/help/contact' }],
   },
   {
     id: 'escalation_return',
     keywords: ['escalate return', 'return dispute support', 'return problem unresolved', 'return support'],
     answer: "If you cannot resolve a return issue through the normal return process, contact Support and provide the order details, return reason, and relevant evidence.",
-    links: [{ label: 'Returns & Refunds', to: '/help/returns' }, { label: 'Contact Support', to: '/help/contact' }],
+    links: [{ label: 'Contact Support', to: '/help/contact' }],
   },
   {
     id: 'escalation_order',
@@ -318,7 +318,7 @@ export default [
     id: 'escalation_shipping',
     keywords: ['escalate shipping', 'shipping support', 'delivery problem support', 'shipping issue unresolved'],
     answer: "If a shipping or delivery issue remains unresolved after checking tracking information and available shipping help, contact Support with the order and tracking details.",
-    links: [{ label: 'Shipping Help', to: '/help/shipping' }, { label: 'Contact Support', to: '/help/contact' }],
+    links: [{ label: 'Contact Support', to: '/help/contact' }],
   },
   {
     id: 'escalation_seller',
@@ -420,7 +420,7 @@ export default [
     id: 'escalation_refund_dispute',
     keywords: ['refund decision appeal', 'refund dispute', 'disagree refund decision', 'refund appeal'],
     answer: "If you disagree with a refund decision, review the order and return information and use any available appeal or support process.",
-    links: [{ label: 'Returns & Refunds', to: '/help/returns' }, { label: 'Contact Support', to: '/help/contact' }],
+    links: [{ label: 'Contact Support', to: '/help/contact' }],
   },
   {
     id: 'escalation_response_time',

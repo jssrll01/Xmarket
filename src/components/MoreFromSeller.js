@@ -11,10 +11,10 @@ export default function MoreFromSeller({ product }) {
   useEffect(() => {
     let alive = true;
     (async () => {
-      const { data: me } = await supabase.from('products').select('store').eq('id', product.uuid).maybeSingle();
+      const { data: me } = await supabase.from('products').select('store').eq('archived', false).eq('id', product.uuid).maybeSingle();
       const s = (me && me.store) || product.store || '';
       if (!s) return;
-      const { data } = await supabase.from('products').select('*').eq('store', s).neq('id', product.uuid).limit(12);
+      const { data } = await supabase.from('products').select('*').eq('archived', false).eq('store', s).neq('id', product.uuid).limit(12);
       if (alive) { setStore(s); setItems(data || []); }
     })();
     return () => { alive = false; };

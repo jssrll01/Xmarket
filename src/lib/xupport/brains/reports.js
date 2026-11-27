@@ -204,7 +204,7 @@ export default [
     id: 'report_delivery_scam',
     keywords: ['delivery scam', 'fake courier message', 'fake delivery payment', 'delivery fraud'],
     answer: "Be cautious of unexpected messages requesting additional payment or sensitive information for delivery. Verify the order through XMARKET before taking action.",
-    links: [{ label: 'Shipping Help', to: '/help/shipping' }],
+    links: [],
   },
   {
     id: 'report_suspicious_link',

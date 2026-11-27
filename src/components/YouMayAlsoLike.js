@@ -14,7 +14,7 @@ export default function YouMayAlsoLike({ excludeIds = [], title = 'You may also 
     let alive = true;
     supabase
       .from('products')
-      .select('id, legacy_id, name, images, store, variant_config, variant_prices, variant_stock, compare_at_price')
+      .select('id, legacy_id, name, images, store, variant_config, variant_prices, variant_stock, compare_at_price').eq('archived', false)
       .limit(40)
       .then(({ data }) => {
         if (!alive) return;

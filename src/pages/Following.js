@@ -27,7 +27,7 @@ export default function Following() {
       const list = data || [];
       setSellers(list);
       const names = list.map(s => s.seller_name);
-      const { data: prods } = await supabase.from('products').select('store, verified').limit(500);
+      const { data: prods } = await supabase.from('products').select('store, verified').eq('archived', false).limit(500);
       if (!alive) return;
       const c = {}; const v = {};
       (prods || []).forEach(p => {

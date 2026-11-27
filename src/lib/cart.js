@@ -13,7 +13,7 @@ export async function fetchCart(userId) {
   const productIds = [...new Set(rows.map(r => r.product_id))];
   const { data: products, error: e2 } = await supabase
     .from('products')
-    .select('id, legacy_id, name, images, store, verified, variant_config, variant_prices, variant_stock, variants, instant, preorder, compare_at_price')
+    .select('id, legacy_id, name, images, store, verified, variant_config, variant_prices, variant_stock, variants, instant, preorder, compare_at_price').eq('archived', false)
     .in('id', productIds);
   if (e2) return { error: e2, items: [] };
 
@@ -21,7 +21,7 @@ export async function fetchCart(userId) {
 
   return {
     error: null,
-    items: rows.map(row => {
+    items: rows.filter(row => byId.has(row.product_id)).map(row => {
       const p = byId.get(row.product_id) || {};
       const selection = parseCartVariant(row.variant);
       const variantPrice = priceFor(p, selection);
@@ -63,7 +63,7 @@ export async function addToCart(userId, productId, variant = '', quantity = 1) {
   try {
     const { data: prod, error: prodErr } = await supabase
       .from('products')
-      .select('id, name, variant_config, variant_prices, variant_stock')
+      .select('id, name, variant_config, variant_prices, variant_stock').eq('archived', false)
       .eq('id', productId)
       .maybeSingle();
 
@@ -147,7 +147,7 @@ export async function updateQty(rowId, quantity) {
     if (row) {
       const { data: prod } = await supabase
         .from('products')
-        .select('name, variant_config, variant_prices, variant_stock')
+        .select('name, variant_config, variant_prices, variant_stock').eq('archived', false)
         .eq('id', row.product_id)
         .maybeSingle();
       const selection = parseCartVariant(row.variant);

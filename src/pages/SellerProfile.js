@@ -30,7 +30,7 @@ export default function SellerProfile() {
   const decodedStore = decodeURIComponent(store || '');
 
   useEffect(() => {
-    supabase.from('products').select('*').eq('store', decodedStore)
+    supabase.from('products').select('*').eq('archived', false).eq('store', decodedStore)
       .then(({ data }) => { setProducts(data || []); setLoading(false); });
   }, [decodedStore]);
 

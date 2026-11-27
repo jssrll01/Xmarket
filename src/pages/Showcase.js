@@ -26,7 +26,7 @@ export default function Showcase({ page }) {
     let alive = true;
     setLoading(true);
     supabase.from('products')
-      .select('*')
+      .select('*').eq('archived', false)
       .eq(column, true)
       .order('created_at', { ascending: false })
       .limit(80)

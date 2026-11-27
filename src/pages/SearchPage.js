@@ -89,7 +89,7 @@ export default function SearchPage() {
   }, []);
 
   useEffect(() => {
-    supabase.from('products').select('name').order('sold', { ascending: false }).limit(8)
+    supabase.from('products').select('name').eq('archived', false).order('sold', { ascending: false }).limit(8)
       .then(({ data }) => setPopular((data || []).map(r => r.name)));
   }, []);
 
@@ -100,8 +100,8 @@ export default function SearchPage() {
     let alive = true;
     const h = setTimeout(async () => {
       const [a, b] = await Promise.all([
-        supabase.from('products').select('name').ilike('name', '%' + t + '%').order('sold', { ascending: false }).limit(14),
-        supabase.from('products').select('category').ilike('category', '%' + t + '%').limit(40),
+        supabase.from('products').select('name').eq('archived', false).ilike('name', '%' + t + '%').order('sold', { ascending: false }).limit(14),
+        supabase.from('products').select('category').eq('archived', false).ilike('category', '%' + t + '%').limit(40),
       ]);
       if (!alive) return;
       const low = t.toLowerCase();
@@ -119,7 +119,7 @@ export default function SearchPage() {
     let alive = true;
     setLoading(true);
     const p = '%' + t + '%';
-    fetchProducts((cols) => supabase.from('products').select(cols).or(`name.ilike.${p},category.ilike.${p},store.ilike.${p}`).limit(80))
+    fetchProducts((cols) => supabase.from('products').select(cols).eq('archived', false).or(`name.ilike.${p},category.ilike.${p},store.ilike.${p}`).limit(80))
       .then(({ data }) => {
         if (!alive) return;
         const found = data || [];
@@ -144,7 +144,7 @@ export default function SearchPage() {
     let alive = true;
     (async () => {
       const words = clean(q).toLowerCase().split(/\s+/).filter((w) => w.length >= 2);
-      const pool = await supabase.from('products').select('name,category').order('sold', { ascending: false }).limit(300);
+      const pool = await supabase.from('products').select('name,category').eq('archived', false).order('sold', { ascending: false }).limit(300);
       const vocab = new Set();
       (pool.data || []).forEach((r) => (r.name + ' ' + (r.category || '')).toLowerCase().replace(/[^a-z0-9 ]/g, ' ').split(/\s+/).forEach((w) => { if (w.length >= 3) vocab.add(w); }));
       const fixed = words.map((w) => {
@@ -159,7 +159,7 @@ export default function SearchPage() {
       let similar = [];
       if (terms.length) {
         const clause = terms.map((w) => `name.ilike.%${w}%,category.ilike.%${w}%`).join(',');
-        const r = await fetchProducts((cols) => supabase.from('products').select(cols).or(clause).order('sold', { ascending: false }).limit(12));
+        const r = await fetchProducts((cols) => supabase.from('products').select(cols).eq('archived', false).or(clause).order('sold', { ascending: false }).limit(12));
         similar = r.data || [];
       }
       if (alive) setZero({ for: q, fix, similar });

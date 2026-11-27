@@ -133,7 +133,7 @@ function OrderCard({ o, items, sh, imgs }) {
         </div>
       ))}
       <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10, fontWeight: 800 }}><span>Order total</span><span>{peso(orderTotal(o))}</span></div>
-      <Shipment o={o} sh={sh} />
+      {!/instant/i.test(o.delivery_method || '') && <Shipment o={o} sh={sh} />}
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
         style={{ marginTop: 12, background: 'none', border: 'none', color: 'var(--primary)', fontWeight: 700, fontSize: 13, display: 'flex', alignItems: 'center', gap: 4, cursor: 'pointer', padding: 0 }}>
         {open ? 'Hide details' : 'View details'}<ChevronDown size={16} style={{ transform: open ? 'rotate(180deg)' : 'none', transition: 'transform .2s' }} />
@@ -142,12 +142,12 @@ function OrderCard({ o, items, sh, imgs }) {
         <div style={{ marginTop: 10, borderTop: '1px solid var(--border)', paddingTop: 10 }}>
           <Row k="Subtotal" v={peso(o.subtotal)} />
           {Number(o.discount) > 0 && <Row k="Discount" v={'− ' + peso(o.discount)} />}
-          <Row k="Shipping fee" v={peso(o.shipping_fee)} />
+          {!/instant/i.test(o.delivery_method || '') && <Row k="Shipping fee" v={peso(o.shipping_fee)} />}
           <Row k="Total" v={peso(orderTotal(o))} bold />
           <Row k="Payment method" v={String(o.payment_method || '—').toUpperCase()} />
           <Row k="Delivery" v={o.delivery_method || '—'} />
           {sh && sh.tracking_number && sh.tracking_added_at && <Row k="Tracking added" v={when(sh.tracking_added_at)} />}
-          <Timeline o={o} />
+          {!/instant/i.test(o.delivery_method || '') && <Timeline o={o} />}
         </div>
       )}
     </div>

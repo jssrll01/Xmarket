@@ -270,18 +270,6 @@ export default function Help() {
             ))}
           </div>
 
-          <h3 style={{ fontSize: 15, fontWeight: 800, marginBottom: 10 }}>Popular questions</h3>
-          <div style={{ marginBottom: 20 }}>
-            {[['track-order', 'How do I track my order?'], ['cancel-order', 'Can I cancel my order?'], ['request-refund', 'How do I request a refund?'],
-              ['voucher-claim', 'How do I claim a voucher?'], ['payment-failed', 'Why did my payment fail?'], ['tech-cant-login', "Why can't I log in?"]].map(([slug, label]) => (
-              <button key={slug} className="card" onClick={() => navigate('/help/' + slug)}
-                style={{ width: '100%', padding: 13, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 12, textAlign: 'left', color: 'var(--text)', fontSize: 13 }}>
-                <HelpCircle size={15} color="var(--primary)" style={{ flexShrink: 0 }} />
-                <span style={{ flex: 1 }}>{label}</span>
-              </button>
-            ))}
-          </div>
-
           <h3 style={{ fontSize: 15, fontWeight: 800, marginBottom: 10 }}>Browse by topic</h3>
         </>
       )}

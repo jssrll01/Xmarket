@@ -1,7 +1,7 @@
 import { CardListSkeleton as LoadSk } from '../../components/Skeleton';
 import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { loadHelpBody } from '../../lib/cfg';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Navigate } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 
 const ARTICLES = {
@@ -130,6 +130,8 @@ const ARTICLES = {
   'general-feedback': lazy(() => import('./articles/GeneralFeedback')),
 };
 
+const HIDDEN_SLUGS = new Set(["general-what", "general-area", "general-mobile", "general-contact", "general-report-seller", "general-report-product", "general-report-suspicious", "general-protect-buyers", "general-protect-sellers", "general-feedback", "orders-place", "view-orders", "check-order-status", "track-order", "cancel-order", "auto-cancelled", "after-order", "change-order", "change-address", "wrong-product-order", "order-delayed", "order-not-arrived", "marked-delivered", "received-wrong", "missing-item", "payment-methods", "pay-order", "payment-failed", "payment-declined", "deducted-no-order", "change-payment", "payment-history", "payment-secure", "charged-twice", "payment-processing", "multiple-payments", "return-policy", "returnable-products", "non-returnable", "request-return", "request-refund", "return-reasons", "return-evidence", "defective-product", "received-wrong-return", "missing-item-return", "damaged-parcel", "never-arrived", "check-refund-status", "cancel-refund-request", "refund-duration", "refund-destination", "refund-not-received", "delivery-options", "delivery-fee", "delivery-time", "eta", "track-parcel", "tracking-status", "tracking-not-updated", "courier-cannot-deliver", "someone-else-receive", "parcel-damaged", "parcel-lost", "parcel-returned", "create-account", "search-products", "search-shop", "view-product-details", "add-to-cart", "place-order", "buy-multiple", "save-for-later", "favorite-shop", "share-product", "contact-seller", "leave-review", "edit-review", "trusted-sellers", "verified-seller", "voucher-what", "voucher-claim", "voucher-use", "voucher-cant-use", "voucher-expired", "voucher-uses", "voucher-combine", "voucher-transfer", "promos-find", "flash-deals", "limited-time-deals", "exclusive-deals", "promo-unavailable"]);
+
 function NotFound() {
   const navigate = useNavigate();
   return (
@@ -157,6 +159,8 @@ export default function HelpArticle() {
     loadHelpBody(slug).then((v) => { if (live) setDb(v); }).catch(() => {});
     return () => { live = false; };
   }, [slug]);
+
+  if (HIDDEN_SLUGS.has(slug)) return <Navigate to="/help" replace />;
 
   return (
     <div className="help-article" style={{ padding: '16px 20px 60px', color: 'var(--text)' }}>

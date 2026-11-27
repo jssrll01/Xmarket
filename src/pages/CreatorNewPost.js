@@ -31,7 +31,7 @@ export default function CreatorNewPost() {
     const t = pq.trim();
     if (t.length < 2) { setPres([]); return undefined; }
     const h = setTimeout(async () => {
-      const { data } = await supabase.from('products').select('id,name,images').ilike('name', '%' + t.replace(/[%_,()]/g, ' ') + '%').limit(6);
+      const { data } = await supabase.from('products').select('id,name,images').eq('archived', false).ilike('name', '%' + t.replace(/[%_,()]/g, ' ') + '%').limit(6);
       setPres(data || []);
     }, 300);
     return () => clearTimeout(h);

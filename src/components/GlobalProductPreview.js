@@ -16,7 +16,7 @@ export default function GlobalProductPreview() {
 
   useEffect(() => {
     const show = async (id) => {
-      const q = supabase.from('products').select('id,name,images,description,variant_prices');
+      const q = supabase.from('products').select('id,name,images,description,variant_prices').eq('archived', false);
       const { data } = await (UUID.test(id) ? q.eq('id', id) : q.eq('legacy_id', id)).limit(1);
       if (!held.current) return;
       if (data && data[0]) {

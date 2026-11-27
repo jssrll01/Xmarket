@@ -262,7 +262,7 @@ export default function Checkout() {
         if (ids.length > 0) {
           const { data: prods } = await supabase
             .from('products')
-            .select('id, stock, name')
+            .select('id, stock, name').eq('archived', false)
             .in('id', ids);
           const outNames = (prods || [])
             .filter(p => isOutOfStock(p))

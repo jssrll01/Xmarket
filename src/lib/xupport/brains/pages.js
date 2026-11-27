@@ -150,13 +150,13 @@ export default [
     id: 'page_shipping_help',
     keywords: ['shipping page help', 'shipping help page', 'shipping page', 'what is shipping help'],
     answer: "The Shipping Help page provides information about shipping methods, delivery fees, tracking, couriers, delivery issues, and other shipping topics.",
-    links: [{ label: 'Shipping Help', to: '/help/shipping' }],
+    links: [],
   },
   {
     id: 'page_returns_help',
     keywords: ['returns page help', 'returns page', 'refund page help', 'what is returns page'],
     answer: "The Returns & Refunds page explains return requests, eligibility, return procedures, refunds, damaged or incorrect items, and related issues.",
-    links: [{ label: 'Returns & Refunds', to: '/help/returns' }],
+    links: [],
   },
   {
     id: 'page_reviews_help',

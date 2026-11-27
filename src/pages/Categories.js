@@ -11,7 +11,7 @@ export default function Categories() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    supabase.from('products').select('category').then(({ data }) => {
+    supabase.from('products').select('category').eq('archived', false).then(({ data }) => {
       const set = new Set();
       (data || []).forEach((p) => { if (p.category) set.add(p.category); });
       setCats(Array.from(set).sort());

@@ -22,7 +22,7 @@ export default function EmbedBuilder() {
     if (t.length < 2) { setRes([]); return undefined; }
     let alive = true;
     const h = setTimeout(async () => {
-      const { data } = await supabase.from('products').select('id,name,images').ilike('name', '%' + t + '%').limit(6);
+      const { data } = await supabase.from('products').select('id,name,images').eq('archived', false).ilike('name', '%' + t + '%').limit(6);
       if (alive) setRes(data || []);
     }, 250);
     return () => { alive = false; clearTimeout(h); };

@@ -22,7 +22,7 @@ export default function FlashSale() {
 
   useEffect(() => {
     Promise.resolve(supabase.rpc('flash_tick')).catch(() => null).then(() => supabase.from('products')
-      .select('*')
+      .select('*').eq('archived', false)
       .eq('flash_sale', true)
       .order('created_at', { ascending: false })
       .limit(60))
