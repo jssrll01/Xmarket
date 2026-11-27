@@ -77,7 +77,7 @@ export default function Vouchers() {
               {v.discount_type === 'percent'
                 ? `${v.discount_value}% off`
                 : v.discount_type === 'shipping'
-                  ? 'Free shipping'
+                  ? 'Discount voucher'
                   : `${money(v.discount_value, 'raw')} off`}
               {v.min_spend > 0 && ` · min ${money(v.min_spend, 'raw')}`}
               
