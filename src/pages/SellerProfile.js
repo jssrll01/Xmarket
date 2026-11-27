@@ -39,7 +39,7 @@ export default function SellerProfile() {
     (async () => {
       setInfoLoading(true); setBannerLoaded(false); setLogoLoaded(false);
       setInfoLoading(true); setBannerLoaded(false); setLogoLoaded(false);
-      const { data } = await supabase.from('stores').select('*').eq('name', decodedStore).maybeSingle();
+      const { data } = await supabase.from('stores').select('*').ilike('name', decodedStore.trim().replace(/[\\%_]/g, '\\$&')).limit(1).maybeSingle();
       if (!alive) return;
       setInfo(data || null);
       setInfoLoading(false);

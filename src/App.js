@@ -45,9 +45,6 @@ import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
 import Refund from './pages/Refund';
 import Returns from './pages/Returns';
-import Bundles from './pages/Bundles';
-import FlashSale from './pages/FlashSale';
-import SaveMore from './pages/SaveMore';
 import Showcase from './pages/Showcase';
 import PlayTime from './pages/playtime/PlayTime';
 import PlaySpin from './pages/playtime/Spin';
@@ -66,7 +63,6 @@ import Sponsorships from './pages/xf/Sponsorships';
 import SponsorDonors from './pages/xf/SponsorDonors';
 import DigitalHub from './pages/xf/DigitalHub';
 import LaunchPopups from './components/LaunchPopups';
-import Xmall from './pages/Xmall';
 import Xwallet from './pages/Xwallet';
 import XwalletTopup from './pages/XwalletTopup';
 import Xcards from './pages/Xcards';
@@ -186,16 +182,16 @@ function Router() {
         <Route path="/creator-studio/history" element={<CreatorHistory />} />
         <Route path="/creator-studio/earnings" element={<CreatorEarnings />} />
         <Route path="/returns" element={<Returns />} />
-        <Route path="/bundles" element={<Bundles />} />
-        <Route path="/flash-sale" element={<FlashSale />} />
-        <Route path="/xmall" element={<Xmall />} />
-        <Route path="/savemore" element={<SaveMore />} />
-        <Route path="/fashion" element={<Showcase page="fashion" />} />
-        <Route path="/groceries" element={<Showcase page="groceries" />} />
-        <Route path="/sports-outdoors" element={<Showcase page="sports-outdoors" />} />
-        <Route path="/books-stationery" element={<Showcase page="books-stationery" />} />
-        <Route path="/payday-sale" element={<Showcase page="payday-sale" />} />
-        <Route path="/pre-loved" element={<Showcase page="pre-loved" />} />
+        <Route path="/bundles" element={<Navigate to="/" replace />} />
+        <Route path="/flash-sale" element={<Navigate to="/" replace />} />
+        <Route path="/xmall" element={<Navigate to="/" replace />} />
+        <Route path="/savemore" element={<Navigate to="/" replace />} />
+        <Route path="/fashion" element={<Navigate to="/" replace />} />
+        <Route path="/groceries" element={<Navigate to="/" replace />} />
+        <Route path="/sports-outdoors" element={<Navigate to="/" replace />} />
+        <Route path="/books-stationery" element={<Navigate to="/" replace />} />
+        <Route path="/payday-sale" element={<Navigate to="/" replace />} />
+        <Route path="/pre-loved" element={<Navigate to="/" replace />} />
         <Route path="/play-time" element={<PlayTime />} />
         <Route path="/play-time/airdrop/:tier" element={<PlayAirdrop />} />
         <Route path="/play-time/spin" element={<PlaySpin />} />

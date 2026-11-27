@@ -2,7 +2,7 @@ import { Lightbulb } from 'lucide-react';
 import PointsExpiryBanner from '../../components/fx/PointsExpiryBanner';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Zap, Package, CheckSquare, Heart, Store, Newspaper, Search } from 'lucide-react';
+import { Zap, Heart, Store, Newspaper, Search } from 'lucide-react';
 import { supabase } from '../../lib/supabase';
 import TopupButton from '../../components/TopupButton';
 import { peso, useMe } from './xfUi';
@@ -54,11 +54,11 @@ export default function DigitalHub() {
   const tag = (n, one, many) => (st ? n + ' ' + (n === 1 ? one : many) : null);
   const ITEMS = [
     ['/price-drops', 'Price Drops', Zap, tag(st && st.drops, 'live now', 'live now'), 'digital deals limited'],
-    ['/digital-products', 'Digital Products', Package, tag(st && st.products, 'available', 'available'), 'files prompts download'],
-    ['/demand-polls', 'Demand Polls', CheckSquare, tag(st && st.polls, 'open poll', 'open polls'), 'vote results survey'],
+    
+    
     ['/sponsorships', 'Sponsorships', Heart, st ? (st.target ? Math.round(pct) + '% funded' : 'No fund open') : null, 'donate donors fund'],
     ['/market-shop', 'Market Shop', Store, 'VIP, badges, more', 'vip badge booster gift'],
-    ['/articles', 'Weekly Articles', Newspaper, 'New weekly', 'news read blog'],
+    ['/articles', 'News', Newspaper, 'Read the latest', 'news read blog'],
   ];
   const term = q.trim().toLowerCase();
   const shown = term ? ITEMS.filter((i) => (i[1] + ' ' + (i[3] || '') + ' ' + i[4]).toLowerCase().includes(term)) : ITEMS;

@@ -70,7 +70,7 @@ export default function Articles() {
 
         <div style={{ padding: '18px 18px 0' }}>
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 10px', borderRadius: 99, background: '#DBEAFE', color: '#1D4ED8', fontSize: 11.5, fontWeight: 800, letterSpacing: 0.5, textTransform: 'uppercase' }}>
-            <Newspaper size={12} /> Weekly Article
+            <Newspaper size={12} /> News
           </span>
           <h1 style={{ fontSize: 26, fontWeight: 900, lineHeight: 1.2, margin: '12px 0 14px', wordBreak: 'break-word' }}>{art.title}</h1>
 
@@ -107,7 +107,7 @@ export default function Articles() {
     <div className="page-enter" style={{ padding: 16, paddingBottom: 60 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 14 }}>
         <button className="icon-btn" aria-label="Back" onClick={() => nav(-1)}><ArrowLeft size={20} /></button>
-        <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>Weekly Articles</h2>
+        <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0 }}>News</h2>
       </div>
       {rows === null && <CardListSkeleton count={3} />}
       {rows && rows.length === 0 && <div style={{ textAlign: 'center', padding: 30, color: 'var(--muted)' }}>No articles yet.</div>}
