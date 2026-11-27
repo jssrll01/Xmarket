@@ -48,7 +48,7 @@ export async function fetchCart(userId) {
         variant_stock: p.variant_stock || {},
         variant: row.variant || '',
         variantLabel: comboLabel(selection),
-        quantity: Number(row.quantity) || 1,
+        quantity: p.instant ? 1 : (Number(row.quantity) || 1),
         instant: !!p.instant,
         preorder: !!p.preorder,
         stock: variantStock,

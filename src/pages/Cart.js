@@ -99,6 +99,7 @@ export default function Cart() {
             {i.variant && <div style={{ fontSize: 12, color: 'var(--muted)' }}>Variant: {comboLabel(parseCartVariant(i.variant))}</div>}
             <div style={{ fontWeight: 800, marginTop: 4 }}>{money(i.price, 'raw')}{Number(i.compare_at_price) > Number(i.price) && Number(i.price) > 0 && <span style={{ fontSize: 12, fontWeight: 400, color: 'var(--muted)', textDecoration: 'line-through', marginLeft: 6 }}>{money(i.compare_at_price, 'raw')}</span>}</div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 8 }}>
+              {!i.instant && (<>
               <button onClick={() => dispatch({ type: 'DECREASE', payload: i.rowId })} className="btn-ghost" style={{ padding: 7 }}>
                 <Minus size={14} />
               </button>
@@ -106,6 +107,7 @@ export default function Cart() {
               <button onClick={() => dispatch({ type: 'INCREASE', payload: i.rowId })} className="btn-ghost" style={{ padding: 7 }}>
                 <Plus size={14} />
               </button>
+              </>)}
               <button
                 onClick={() => setConfirmRemove({ item: i })}
                 className="btn-ghost"

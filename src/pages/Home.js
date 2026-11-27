@@ -412,7 +412,7 @@ export default function Home() {
       navigate('/signin');
       return;
     }
-    if (hasRealVariants(p)) {
+    if (hasRealVariants(p) && !(p.variant_prices && Object.keys(p.variant_prices).length === 1)) {
       setVariantProduct(p);
       return;
     }

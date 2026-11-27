@@ -184,7 +184,7 @@ export default function ProductDetails() {
   };
 
   const validateVariant = () => {
-    if (hasVariants) {
+    if (hasVariants && !Object.values(variantConfig).every(a => Array.isArray(a) && a.length === 1)) {
     const dims = Object.keys(variantConfig);
     const complete = dims.length > 0 && dims.every(d => variant[d]);
     if (!complete) { setVariantError(true); return false; }
@@ -198,7 +198,7 @@ export default function ProductDetails() {
     setFn(true);
     setTimeout(async () => {
       let failed = null;
-      for (let i = 0; i < qty; i++) {
+      for (let i = 0; i < (product.instant ? 1 : qty); i++) {
         const r = await dispatch({ type: 'ADD', payload: {
           product_id: product.uuid,
           variant: Object.keys(variant).length ? JSON.stringify(variant) : '',

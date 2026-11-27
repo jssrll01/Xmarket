@@ -1,10 +1,8 @@
 import SpendMilestone from '../components/fx/SpendMilestone';
 import { money } from '../lib/currency';
-import { useVip } from '../lib/vip';
 import { useCfg, loadPayments, loadDeliveries } from '../lib/cfg';
 import { useBlocked, payBlocked } from '../lib/killSwitch';
 import { rpcPin } from '../lib/pinBus';
-import { getShippingFeeSync, fetchShippingTiers } from '../lib/shipping';
 import OrderTotals from '../components/OrderTotals';
 import { itemDiscount, loadDiscountRules } from '../lib/discount';
 import React, { useState, useEffect } from 'react';
@@ -68,7 +66,7 @@ function InfoNote({ text }) {
 export default function Checkout() {
   const PAYMENTS = useCfg(() => loadPayments('checkout'), PAYMENTS_FALLBACK);
   const { blocked: blockedPay } = useBlocked('payment');
-  const OPEN_PAYMENTS = PAYMENTS.filter((p) => !payBlocked(blockedPay, p));
+  const OPEN_PAYMENTS = PAYMENTS.filter((p) => p.id === 'xwallet' && !payBlocked(blockedPay, p));
   const DELIVERIES_ALL = useCfg(loadDeliveries, DELIVERIES_FALLBACK);
   const { blocked: blockedDel } = useBlocked('delivery');
   const DELIVERIES = DELIVERIES_ALL.filter((d) => !blockedDel.has(d.id));
@@ -139,14 +137,11 @@ export default function Checkout() {
   }, [allInstant]);
 
   const subtotal = items.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
-  const [shipTiers, setShipTiers] = useState(null);
-  const { isVip } = useVip();
-  useEffect(() => { fetchShippingTiers().then(setShipTiers); }, []);
   const productDiscount = items.reduce((t, i) => t + itemDiscount(i.price, i.quantity, discountTiers), 0);
   const promoDiscount = computeDiscount(promo, subtotal - productDiscount);
   const xcardDiscount = Math.min(xcardValue, Math.max(0, subtotal - productDiscount - promoDiscount));
   const discount = productDiscount + promoDiscount + xcardDiscount;
-  const shipping = form.delivery === 'doortodoor' ? (isVip ? 0 : getShippingFeeSync(subtotal, shipTiers || undefined)) : (form.delivery === 'instant' ? 0 : null);
+  const shipping = 0;
   const total = Math.max(0, subtotal - discount) + (shipping || 0);
 
   const [addrId, setAddrId] = useState(null);
@@ -262,10 +257,10 @@ export default function Checkout() {
         if (ids.length > 0) {
           const { data: prods } = await supabase
             .from('products')
-            .select('id, stock, name').eq('archived', false)
+            .select('id, stock, name, kind').eq('archived', false)
             .in('id', ids);
           const outNames = (prods || [])
-            .filter(p => isOutOfStock(p))
+            .filter(p => p.kind !== 'digital' && isOutOfStock(p))
             .map(p => p.name || 'a product');
           if (outNames.length > 0) {
             setOrderError(`Cannot checkout — out of stock: ${outNames.join(', ')}. Remove them from your cart and try again.`);
@@ -406,7 +401,7 @@ export default function Checkout() {
         </h1>
         <p style={{ color: 'var(--text-dim)', fontSize: 14, lineHeight: 1.6,
           marginBottom: 24, maxWidth: 320 }}>
-          Thank you for shopping at XMARKET. We've received your order and sent the details to our team.
+          Thank you! Your files are ready. Open My Downloads to get them.
         </p>
 
         <div className="card" style={{ padding: 16, marginBottom: 24, width: '100%', maxWidth: 320 }}>
@@ -421,10 +416,6 @@ export default function Checkout() {
             <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
               <span style={{ color: 'var(--text-dim)' }}>Discount</span>
               <span style={{ fontWeight: 700 }}>-{money(placed.discount, 'tofixed')}</span>
-            </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
-              <span style={{ color: 'var(--text-dim)' }}>Shipping</span>
-              <span style={{ fontWeight: 700 }}>{placed.shipping === 0 ? 'FREE' : money(placed.shipping, 'tofixed')}</span>
             </div>
           </>)}
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
@@ -442,6 +433,10 @@ export default function Checkout() {
         </div>
 
         <div style={{ width: '100%', maxWidth: 320, marginBottom: 24 }}>
+        <button className="btn-primary" onClick={() => navigate('/downloads')}
+          style={{ padding: '14px 32px', fontSize: 15, fontWeight: 700, width: '100%', maxWidth: 320, marginBottom: 12 }}>
+          My Downloads
+        </button>
         <button className="btn-primary" onClick={() => navigate("/")}
           style={{ padding: "14px 32px", fontSize: 15, fontWeight: 700, width: "100%", maxWidth: 320, marginBottom: 12 }}>
           Continue Shopping
@@ -509,6 +504,7 @@ export default function Checkout() {
         </div>
       )}
 
+      {!allInstant && (
       <div className="card" onClick={() => setPickerOpen(true)}
         style={{ padding: 14, marginBottom: 12, cursor: 'pointer', display: 'flex', gap: 12, alignItems: 'center',
           border: missing.some(k => ['address', 'province', 'city', 'barangay', 'fullName', 'mobile'].includes(k)) ? '1px solid #DC2626' : undefined }}>
@@ -529,9 +525,12 @@ export default function Checkout() {
         </div>
         <ChevronRight size={18} color="var(--muted)" />
       </div>
+      )}
 
       <div className="card" style={{ padding: 16, marginBottom: 12 }}>
         <h3 style={{ marginBottom: 8 }}>Order Details</h3>
+        {allInstant && input('fullName', 'Full Name')}
+        {allInstant && input('mobile', 'Mobile Number', 'tel')}
         {input('email', 'Email Address', 'email')}
         <div>
           <label>Note (optional)</label>
@@ -580,6 +579,7 @@ export default function Checkout() {
         )}
       </div>
 
+      {!allInstant && (
       <div className="card" style={{ padding: 16, marginBottom: 12 }}>
         <h3 style={{ marginBottom: 8 }}>Delivery Method</h3>
         {availableDeliveries.map(d => {
@@ -602,6 +602,7 @@ export default function Checkout() {
         })}
         {selectedDelivery && <InfoNote text={selectedDelivery.note} />}
       </div>
+      )}
 
       {['gcash', 'maya', 'gotyme'].includes(form.payment) && (
         <div className="card" style={{ padding: 16, marginBottom: 12 }}>
@@ -693,7 +694,7 @@ export default function Checkout() {
 
         <h3 style={{ marginBottom: 8 }}>Order Summary</h3>
         <SpendMilestone current={discount} />
-        <OrderTotals showItems items={items} subtotal={subtotal} productDiscount={productDiscount} discountTiers={discountTiers} promoDiscount={promoDiscount} xcardDiscount={xcardDiscount} shipping={shipping} total={total} />
+        <OrderTotals hideShipping showItems items={items} subtotal={subtotal} productDiscount={productDiscount} discountTiers={discountTiers} promoDiscount={promoDiscount} xcardDiscount={xcardDiscount} shipping={shipping} total={total} />
       </div>
 
       <button onClick={placeOrder} disabled={sending} className="btn-primary"
