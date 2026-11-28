@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 import { supabase } from './supabase';
 import { useAuth } from '../context/AuthContext';
 
-export const VIP_PRICE = 249;
 export const VIP_DAYS = 30;
+let vipPriceCache = null;
 const EVT = 'xmarket:vip-changed';
 const cache = { uid: null, at: 0, data: null };
 let inflight = null;
@@ -58,4 +58,22 @@ export function useVip() {
   }, [uid]);
 
   return { isVip: isLive(status), status, loading, refresh };
+}
+
+export function useVipPrice() {
+  const [price, setPrice] = useState(vipPriceCache);
+  const [failed, setFailed] = useState(false);
+  const [tick, setTick] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    supabase.rpc('market_list').then(({ data, error }) => {
+      if (!alive) return;
+      const row = !error && Array.isArray(data) ? data.find((i) => i.vip_days === VIP_DAYS) : null;
+      if (row) { vipPriceCache = Number(row.price); setPrice(vipPriceCache); setFailed(false); }
+      else if (vipPriceCache === null) setFailed(true);
+    });
+    return () => { alive = false; };
+  }, [tick]);
+  const retry = useCallback(() => { setFailed(false); setTick((n) => n + 1); }, []);
+  return { price, failed, retry };
 }

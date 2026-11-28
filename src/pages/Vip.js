@@ -5,7 +5,7 @@ import { useNavigate } from 'react-router-dom';
 import { Crown, Headset, Sparkles, MessageCircle, Wallet, ShieldCheck, Clock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { fetchWallet } from '../lib/xwallet';
-import { useVip, purchaseVip, fetchVipHistory, VIP_PRICE, VIP_DAYS } from '../lib/vip';
+import { useVip, purchaseVip, fetchVipHistory, useVipPrice, VIP_DAYS } from '../lib/vip';
 import VipBadge from '../components/VipBadge';
 import { PricePerDay } from '../components/FeatureBits';
 import '../vip.css';
@@ -65,7 +65,10 @@ function Purchase({ user, status, onJoined }) {
     return () => { a = false; };
   }, [user.id]);
 
-  const short = balance !== null && balance < VIP_PRICE;
+  const { price: vipPrice, failed: priceFailed, retry: retryPrice } = useVipPrice();
+  const priceReady = vipPrice !== null;
+  const VIP_PRICE = vipPrice === null ? 0 : vipPrice;
+  const short = priceReady && balance !== null && balance < VIP_PRICE;
 
   const buy = async () => {
     if (busy) return;
@@ -90,7 +93,7 @@ function Purchase({ user, status, onJoined }) {
         <div className="vip-hero-ic"><Crown size={30} /></div>
         <h2>XMARKET VIP</h2>
         <p>Premium perks for the way you shop.</p>
-        <div className="vip-price"><span>{symbol()}</span>{amount(VIP_PRICE)}<small> / {VIP_DAYS} days</small></div>
+        <div className="vip-price"><span>{symbol()}</span>{priceReady ? amount(VIP_PRICE) : '...'}<small> / {VIP_DAYS} days</small></div>
         <PricePerDay />
       </div>
 
@@ -119,9 +122,10 @@ function Purchase({ user, status, onJoined }) {
         )}
       </div>
 
+      {priceFailed && <div className="vip-err">Could not load the VIP price. <button onClick={retryPrice} style={{ marginLeft: 8, background: 'none', border: 'none', color: 'inherit', fontWeight: 700, textDecoration: 'underline', cursor: 'pointer' }}>Retry</button></div>}
       {err && <div className="vip-err">{err}</div>}
-      <button className="vip-btn" disabled={short || balance === null} onClick={() => setConfirm(true)}>
-        Get VIP · {peso(VIP_PRICE)}
+      <button className="vip-btn" disabled={short || balance === null || !priceReady} onClick={() => setConfirm(true)}>
+        Get VIP · {priceReady ? peso(VIP_PRICE) : '...'}
       </button>
       <div className="vip-note"><ShieldCheck size={12} style={{ verticalAlign: -2 }} /> Secure payment from your Xwallet</div>
 

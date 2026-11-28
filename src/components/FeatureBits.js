@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Truck } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useFeatures } from '../lib/features';
-import { VIP_PRICE, VIP_DAYS } from '../lib/vip';
+import { useVipPrice, VIP_DAYS } from '../lib/vip';
 
 export function ProfileProgress() {
   const nav = useNavigate();
@@ -33,7 +33,8 @@ export function ProfileProgress() {
 
 export function PricePerDay() {
   const { on } = useFeatures();
-  if (!on('price_per_day') || !VIP_DAYS) return null;
+  const { price: VIP_PRICE } = useVipPrice();
+  if (!on('price_per_day') || !VIP_DAYS || VIP_PRICE === null) return null;
   return <div style={{ marginTop: 6, fontSize: 13, fontWeight: 700, opacity: 0.95 }}>Only {money(VIP_PRICE / VIP_DAYS, 'fixed')}/day</div>;
 }
 
