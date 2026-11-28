@@ -20,6 +20,7 @@ function makeSeal() {
 
 function isPay(b) {
   if (!b || b.closest('[' + MARK + ']')) return false;
+  if (b.classList.contains('ghost')) return false;
   if (b.matches(SEL)) return true;
   const t = (b.textContent || '').trim();
   return t.length > 0 && t.length < 40 && LABEL.test(t);
