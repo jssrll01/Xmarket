@@ -27,7 +27,8 @@ export default function XwalletHistory({ kind, data = [], onClose }) {
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 600, background: 'var(--bg, #f1f5f9)', overflowY: 'auto', padding: 16, paddingBottom: 60 }}>
       <button onClick={onClose} className="icon-btn" aria-label="Back" style={{ marginBottom: 12 }}><ArrowLeft size={20} /></button>
-      <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 14px' }}>{TITLES[kind]}</h2>
+      <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 6px' }}>{TITLES[kind]}</h2>
+      <p style={{ fontSize: 12, color: 'var(--muted)', margin: '0 0 14px' }}>History is kept for a limited time: wallet transactions 90 days, withdrawals and interest 3 days.</p>
       {data.length === 0 && <p style={{ color: 'var(--muted)', textAlign: 'center', padding: 20, fontSize: 13 }}>Nothing here yet.</p>}
       {data.map((t, i) => (
         <div key={t.id || i} className="card" style={row}>

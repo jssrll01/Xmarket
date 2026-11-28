@@ -58,7 +58,7 @@ export default function Notifications() {
       </button>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <h2>Notifications</h2>
+        <div><h2>Notifications</h2><span style={{ display: 'block', fontSize: 12, fontWeight: 400, color: 'var(--muted)' }}>Notifications are kept for 3 days.</span></div>
         {items.some(i => !i.read) && (
           <button className="btn-ghost" style={{ padding: '8px 14px', fontSize: 12 }}
             onClick={async () => {
