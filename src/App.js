@@ -44,7 +44,6 @@ import More from './pages/More';
 import Terms from './pages/Terms';
 import Privacy from './pages/Privacy';
 import Refund from './pages/Refund';
-import Returns from './pages/Returns';
 import Showcase from './pages/Showcase';
 import PlayTime from './pages/playtime/PlayTime';
 import PlaySpin from './pages/playtime/Spin';
@@ -100,7 +99,6 @@ import Xupport from './pages/Xupport';
 import Settings from './pages/Settings';
 import SignUp from './pages/SignUp';
 import Profile from './pages/Profile';
-import Addresses from './pages/Addresses';
 import Orders from './pages/Orders';
 import TrackingOrders from './pages/TrackingOrders';
 import OrderDetail from './pages/OrderDetail';
@@ -165,7 +163,7 @@ function Router() {
         <Route path="/settings" element={<Settings />} />
         <Route path="/signup" element={<SignUp />} />
         <Route path="/profile" element={<Profile />} />
-        <Route path="/addresses" element={<Addresses />} />
+        <Route path="/addresses" element={<Navigate to="/" replace />} />
         <Route path="/orders" element={<Orders />} />
         <Route path="/tracking-orders" element={<TrackingOrders />} />
         <Route path="/orders/:id" element={<OrderDetail />} />
@@ -181,7 +179,7 @@ function Router() {
         <Route path="/creator-studio/tasks" element={<CreatorTasks />} />
         <Route path="/creator-studio/history" element={<CreatorHistory />} />
         <Route path="/creator-studio/earnings" element={<CreatorEarnings />} />
-        <Route path="/returns" element={<Returns />} />
+        <Route path="/returns" element={<Navigate to="/" replace />} />
         <Route path="/bundles" element={<Navigate to="/" replace />} />
         <Route path="/flash-sale" element={<Navigate to="/" replace />} />
         <Route path="/xmall" element={<Navigate to="/" replace />} />

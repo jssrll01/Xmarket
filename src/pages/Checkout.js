@@ -9,7 +9,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, AlertCircle, X, CheckCircle2, Upload, Zap, MapPin, ChevronRight } from 'lucide-react';
 import AddressBook from '../components/AddressBook';
-import { fetchAddresses, addressLine } from '../lib/addresses';
+import { addressLine } from '../lib/addresses';
 import { useCart } from '../CartContext';
 import { useAuth } from '../context/AuthContext';
 import { useToast } from '../components/Toast';
@@ -89,6 +89,7 @@ export default function Checkout() {
   const [success, setSuccess] = useState(false);
   const [orderId, setOrderId] = useState('');
   const [placed, setPlaced] = useState(null);
+  const [dlFiles, setDlFiles] = useState([]);
   const [orderError, setOrderError] = useState('');
   const [receipt, setReceipt] = useState(null);
   const [gift, setGift] = useState({ on: false, email: '', message: '' });
@@ -155,16 +156,6 @@ export default function Checkout() {
     try { localStorage.setItem('xm_ship_addr', a.id); } catch (e) { /* ignore */ }
   };
 
-  useEffect(() => {
-    if (!user) return;
-    fetchAddresses(user.id).then(list => {
-      if (!list.length) return;
-      let saved = null;
-      try { saved = localStorage.getItem('xm_ship_addr'); } catch (e) { /* ignore */ }
-      applyAddress(list.find(x => x.id === saved) || list.find(x => x.is_default) || list[0]);
-    });
-    // eslint-disable-next-line
-  }, [user]);
 
   useEffect(() => {
     if (user?.email) setForm(f => (f.email ? f : { ...f, email: user.email }));
@@ -250,6 +241,22 @@ export default function Checkout() {
     showToast(`Xcard ${money(card.value, 'raw')} applied`);
   };
 
+    const getFiles = async (n) => {
+      const { data } = await supabase.rpc('digital_my_files');
+      const rows = (Array.isArray(data) ? data : []).sort((a, b) => new Date(b.bought_at) - new Date(a.bought_at)).slice(0, n);
+      const out = [];
+      for (const r of rows) {
+        const { data: sg } = await supabase.storage.from('digital-files').createSignedUrl(r.path, 600, { download: r.name || true });
+        if (sg && sg.signedUrl) out.push({ id: r.item_id, title: r.title, url: sg.signedUrl, name: r.name || '' });
+      }
+      return out;
+    };
+    const startDownload = (f) => {
+      const a = document.createElement('a');
+      a.href = f.url; a.rel = 'noopener'; a.download = f.name;
+      document.body.appendChild(a); a.click(); a.remove();
+    };
+
     const placeOrder = async () => {
       // STOCK GUARD — verify every cart item is still in stock
       try {
@@ -332,6 +339,7 @@ export default function Checkout() {
         if (oErr) throw oErr;
         if (!res || !res.ok) throw new Error(res?.error || 'Failed to place order');
         setPlaced({ subtotal: Number(res.subtotal) || 0, discount: Number(res.discount) || 0, shipping: Number(res.shipping) || 0 });
+        if (res.digital) getFiles(payloadItems.length).then((fs) => { setDlFiles(fs); fs.forEach((f, i) => setTimeout(() => startDownload(f), i * 900)); });
 
 // Upload receipt straight to Cloudinary (unsigned) and save the link on the order
         if (receipt?.dataUrl) {
@@ -433,6 +441,12 @@ export default function Checkout() {
         </div>
 
         <div style={{ width: '100%', maxWidth: 320, marginBottom: 24 }}>
+        {dlFiles.map((f) => (
+          <button key={f.id} className="btn-outline" onClick={() => startDownload(f)}
+            style={{ padding: '12px 20px', fontWeight: 700, width: '100%', maxWidth: 320, marginBottom: 10 }}>
+            Download {f.title}
+          </button>
+        ))}
         <button className="btn-primary" onClick={() => navigate('/downloads')}
           style={{ padding: '14px 32px', fontSize: 15, fontWeight: 700, width: '100%', maxWidth: 320, marginBottom: 12 }}>
           My Downloads
