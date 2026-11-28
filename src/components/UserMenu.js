@@ -1,7 +1,7 @@
 import VipBadge from './VipBadge';
 import React, { useState, useRef, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { User, Package, Heart, Settings, LogOut, FileText, RotateCcw, CreditCard } from 'lucide-react';
+import { User, Package, Heart, Settings, LogOut, FileText, CreditCard } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../context/AuthContext';
 import { logoutCleanup } from '../lib/secure';
@@ -96,9 +96,6 @@ export default function UserMenu() {
               </button>
               <button style={row} onClick={() => go('/xcards')}>
                 <CreditCard size={16} /> Xcards
-              </button>
-              <button style={row} onClick={() => go('/returns')}>
-                <RotateCcw size={16} /> Returns & Refunds
               </button>
               <button style={row} onClick={() => go('/my-reports')}>
                 <FileText size={16} /> My Reports

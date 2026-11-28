@@ -3,9 +3,7 @@ import VipBadge from '../components/VipBadge';
 import { ProfileProgress } from '../components/FeatureBits';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  User, Mail, Phone, MapPin,
-  Gift, Heart, Settings, ChevronRight, Package, Home, ArrowLeft } from 'lucide-react';
+import { User, Mail, Phone, Gift, Heart, Settings, ChevronRight, Package, Home, ArrowLeft } from 'lucide-react';
 import { Sparkles as CreatorIcon } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { supabase } from '../lib/supabase';
@@ -144,12 +142,6 @@ export default function Profile() {
       <h3 style={{ fontSize: 12, fontWeight: 800, color: 'var(--muted)', textTransform: 'uppercase', letterSpacing: 0.5, margin: '20px 0 10px 4px' }}>
         More
       </h3>
-      <Link to="/addresses" style={menuRow}>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <MapPin size={18} color="var(--primary)" /> Saved addresses
-        </span>
-        <ChevronRight size={16} color="var(--muted)" />
-      </Link>
       <Link to="/wishlist" style={menuRow}>
         <span style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <Heart size={18} color="var(--primary)" /> Wishlist
