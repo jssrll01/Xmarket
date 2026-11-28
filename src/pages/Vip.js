@@ -14,11 +14,11 @@ const peso = (n) => money(n, 'fixed');
 const fmtDate = (d) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
 
 const PERKS = [
+  { icon: Sparkles, title: 'Discounted Prices', desc: '' },
   { icon: Headset, title: 'Priority Customer Support', desc: 'Get faster assistance whenever you need help.' },
   { icon: Sparkles, title: 'Priority Access to Customer Campaigns', desc: 'Get early access to exclusive promotions and campaigns.' },
   { icon: Crown, title: 'Exclusive VIP Profile Badge', desc: 'Show your VIP status throughout XMARKET.', live: true },
   { icon: MessageCircle, title: 'Exclusive VIP Chat Bubbles', desc: 'Stand out with personalized VIP messaging.', live: true },
-  { icon: Sparkles, title: 'Massive Display', desc: '' },
 ];
 
 function Perks({ owned }) {

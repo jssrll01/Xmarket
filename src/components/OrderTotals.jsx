@@ -46,7 +46,7 @@ export default function OrderTotals({
 
       {productDiscount > 0 && (
         <div style={row}>
-          <span>Total Discount</span>
+          <span>Discount</span>
           <span>-{m(productDiscount)}</span>
         </div>
       )}
