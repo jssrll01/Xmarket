@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { discountPercent, loadDiscountRules } from '../lib/discount';
+import { useVip } from '../lib/vip';
 
 export default function DiscountTag({ price, style }) {
   const [tiers, setTiers] = useState([]);
+  const { isVip } = useVip();
 
   useEffect(() => {
     let alive = true;
@@ -22,7 +24,7 @@ export default function DiscountTag({ price, style }) {
 
   const pct = discountPercent(price, tiers);
 
-  if (!pct) return null;
+  if (!isVip || !pct) return null;
 
   return (
     <span
