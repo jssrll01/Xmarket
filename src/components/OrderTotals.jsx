@@ -24,6 +24,7 @@ export default function OrderTotals({
   shipping = 0,
   hideShipping = false,
   xcardDiscount = 0,
+  productDiscount = 0,
   total = 0,
 }) {
   return (
@@ -43,6 +44,13 @@ export default function OrderTotals({
         <span>{m(subtotal)}</span>
       </div>
 
+      {productDiscount > 0 && (
+        <div style={row}>
+          <span>Total Discount</span>
+          <span>-{m(productDiscount)}</span>
+        </div>
+      )}
+
       {xcardDiscount > 0 && (
         <div style={row}>
           <span>Xcard</span>
@@ -61,9 +69,6 @@ export default function OrderTotals({
             <span>{m(shipping)}</span>
           )}
         </div>
-      )}
-      {hideShipping && (
-        <div style={{ fontSize: 12, color: 'var(--muted)', padding: '4px 0' }}>Shipping fee is calculated at checkout.</div>
       )}
 
       {hr}

@@ -125,7 +125,7 @@ export default function Cart() {
       ))}
 
       <div className="card" style={{ padding: 16, marginTop: 12 }}>
-        <OrderTotals hideShipping items={items} subtotal={subtotal} total={total} />
+        <OrderTotals hideShipping items={items} subtotal={subtotal} productDiscount={productDiscount} total={total} />
       </div>
 
       <button onClick={handleCheckout} disabled={going} className="btn-primary"

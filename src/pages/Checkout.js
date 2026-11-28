@@ -702,7 +702,7 @@ export default function Checkout() {
         )}
 
         <h3 style={{ marginBottom: 8 }}>Order Summary</h3>
-        <OrderTotals hideShipping showItems items={items} subtotal={subtotal} shipping={shipping} xcardDiscount={xcardDiscount} total={total} />
+        <OrderTotals hideShipping showItems items={items} subtotal={subtotal} shipping={shipping} xcardDiscount={xcardDiscount} productDiscount={productDiscount} total={total} />
       </div>
 
       <button onClick={placeOrder} disabled={sending} className="btn-primary"
