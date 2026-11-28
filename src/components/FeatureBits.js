@@ -6,21 +6,6 @@ import { supabase } from '../lib/supabase';
 import { useFeatures } from '../lib/features';
 import { VIP_PRICE, VIP_DAYS } from '../lib/vip';
 
-export function DeliveryEstimate({ preorder }) {
-  const { on, cfg } = useFeatures();
-  if (!on('delivery_estimate')) return null;
-  const c = cfg('delivery_estimate');
-  const lo = preorder ? c.pre_min : c.min;
-  const hi = preorder ? c.pre_max : c.max;
-  if (!lo || !hi) return null;
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8, fontSize: 12.5, color: 'var(--muted)' }}>
-      <Truck size={14} color="var(--primary)" />
-      <span>Estimated delivery: <b style={{ color: 'var(--text)' }}>{lo}-{hi} days</b>{preorder ? ' (pre-order)' : ''}</span>
-    </div>
-  );
-}
-
 export function ProfileProgress() {
   const nav = useNavigate();
   const [d, setD] = useState(null);
