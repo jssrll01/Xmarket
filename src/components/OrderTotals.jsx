@@ -23,6 +23,7 @@ export default function OrderTotals({
   subtotal = 0,
   shipping = 0,
   hideShipping = false,
+  xcardDiscount = 0,
   total = 0,
 }) {
   return (
@@ -41,6 +42,13 @@ export default function OrderTotals({
         <span>Subtotal</span>
         <span>{m(subtotal)}</span>
       </div>
+
+      {xcardDiscount > 0 && (
+        <div style={row}>
+          <span>Xcard</span>
+          <span>-{m(xcardDiscount)}</span>
+        </div>
+      )}
 
       {!hideShipping && (
         <div style={{ ...row, padding: '8px 0' }}>
