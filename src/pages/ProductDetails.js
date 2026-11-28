@@ -347,10 +347,6 @@ export default function ProductDetails() {
         </button>
       </div>
 
-      <div className="card" style={{ padding: 16, margin: '16px 16px 12px' }}>
-        <h3 style={{ fontSize: 16, fontWeight: 800, marginBottom: 12 }}>Description</h3>
-        <Description text={product.description} />
-      </div>
 
       <MoreFromSeller product={product} />
       <ProductReviews product={product} />

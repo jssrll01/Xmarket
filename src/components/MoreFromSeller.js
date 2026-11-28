@@ -24,7 +24,7 @@ export default function MoreFromSeller({ product }) {
     <div style={{ padding: '12px 16px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10 }}>
         <b style={{ fontSize: 15 }}>More from {store.trim()}</b>
-        <Link to={'/store/' + encodeURIComponent(store)} style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--primary)' }}>Visit shop \u203a</Link>
+        <Link to={'/store/' + encodeURIComponent(store)} style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--primary)' }}>Visit shop</Link>
       </div>
       <div style={{ display: 'flex', gap: 10, overflowX: 'auto', paddingBottom: 4 }}>
         {items.map((p) => (

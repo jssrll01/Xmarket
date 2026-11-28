@@ -411,10 +411,6 @@ export default function Checkout() {
         <h1 style={{ fontSize: 26, fontWeight: 900, marginBottom: 8, color: 'var(--text)' }}>
           Order Placed!
         </h1>
-        <p style={{ color: 'var(--text-dim)', fontSize: 14, lineHeight: 1.6,
-          marginBottom: 24, maxWidth: 320 }}>
-          Thank you! Your files are ready. Open My Downloads to get them.
-        </p>
 
         <div className="card" style={{ padding: 16, marginBottom: 24, width: '100%', maxWidth: 320 }}>
           <div style={{ fontSize: 11, color: 'var(--text-dim)', marginBottom: 4 }}>Order ID</div>
@@ -432,25 +428,15 @@ export default function Checkout() {
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
             <span style={{ color: 'var(--text-dim)' }}>Payment</span>
-            <span style={{ fontWeight: 700 }}>{placed?.payLabel}</span>
+            <span style={{ fontWeight: 700 }}>{form.payment === 'xwallet' ? 'Xwallet' : placed?.payLabel}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
             <span style={{ color: 'var(--text-dim)' }}>Delivery</span>
-            <span style={{ fontWeight: 700 }}>{placed?.delLabel}</span>
+            <span style={{ fontWeight: 700 }}>{String(placed?.delLabel || '').startsWith('Instant') ? 'Instant' : placed?.delLabel}</span>
           </div>
         </div>
 
         <div style={{ width: '100%', maxWidth: 320, marginBottom: 24 }}>
-        {dlFiles.map((f) => (
-          <button key={f.id} className="btn-outline" onClick={() => startDownload(f)}
-            style={{ padding: '12px 20px', fontWeight: 700, width: '100%', maxWidth: 320, marginBottom: 10 }}>
-            Download {f.title}
-          </button>
-        ))}
-        <button className="btn-primary" onClick={() => navigate('/downloads')}
-          style={{ padding: '14px 32px', fontSize: 15, fontWeight: 700, width: '100%', maxWidth: 320, marginBottom: 12 }}>
-          My Downloads
-        </button>
         <button className="btn-primary" onClick={() => navigate("/")}
           style={{ padding: "14px 32px", fontSize: 15, fontWeight: 700, width: "100%", maxWidth: 320, marginBottom: 12 }}>
           Continue Shopping
