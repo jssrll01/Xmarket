@@ -1,4 +1,3 @@
-import ShareProductFab from './components/ShareProductFab';
 import ReferralLeaders from './pages/fx/ReferralLeaders';
 import XCoin from './XCoin';
 import PinHost from './components/PinHost';
@@ -142,7 +141,7 @@ function Router() {
     <>
 <PinHost />
 <DeviceWatch />
-<ShareProductFab />
+
       <LiveRoutes><Routes>
         <Route path="/preferences" element={<Navigate to="/settings" replace />} />
           <Route path="/request-money" element={<RequestMoney />} />

@@ -26,8 +26,9 @@ export default function LiveViewers({ productId }) {
   }, [productId]);
   if (n < 1) return null;
   return (
-    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6, margin: '0 16px 14px', fontSize: 13, fontWeight: 600, color: 'var(--muted)' }}>
-      <Eye size={15} /> {n} {n === 1 ? 'person' : 'people'} viewing this
-    </div>
+    <>
+      <span style={{ margin: '0 6px', color: '#CBD5E1' }}>·</span>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, verticalAlign: 'middle' }}><Eye size={13} /> {n} viewing</span>
+    </>
   );
 }

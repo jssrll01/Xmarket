@@ -1,4 +1,5 @@
 import LiveViewers from '../components/fx/LiveViewers';
+import { shareProductCard } from '../lib/shareProductCard';
 import { money } from '../lib/currency';
 import DiscountTag from '../components/DiscountTag';
 import ProductQA from '../components/ProductQA';
@@ -182,6 +183,11 @@ export default function ProductDetails() {
     }
   };
 
+  const shareCard = async () => {
+    try { await shareProductCard(); }
+    catch (e) { if (!e || e.name !== 'AbortError') share(); }
+  };
+
   const validateVariant = () => {
     if (hasVariants && !Object.values(variantConfig).every(a => Array.isArray(a) && a.length === 1)) {
     const dims = Object.keys(variantConfig);
@@ -233,7 +239,7 @@ export default function ProductDetails() {
           <button onClick={toggleWishlist} className="icon-btn" aria-label="Wishlist">
             <Heart size={18} fill={wishlisted ? '#DC2626' : 'none'} color={wishlisted ? '#DC2626' : 'currentColor'} />
           </button>
-          <button onClick={share} className="icon-btn"><Share2 size={18} /></button>
+          <button onClick={shareCard} className="icon-btn" aria-label="Share"><Share2 size={18} /></button>
         </div>
       </div>
 
@@ -287,10 +293,11 @@ export default function ProductDetails() {
               ? 'Out of stock'
               : `${effStock} in stock`}
           </span>
+          <LiveViewers productId={id} />
         </div>
       </div>
 
-      {hasVariants && (
+      {hasVariants && !Object.values(variantConfig).every(a => Array.isArray(a) && a.length === 1) && (
         <div className="card" style={{ padding: 16, marginBottom: 12 }}>
           <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 10 }}>Variant</div>
           <VariantPicker
@@ -302,7 +309,6 @@ export default function ProductDetails() {
         </div>
       )}
 
-      <LiveViewers productId={id} />
       <div className="card" style={{ padding: 16, marginBottom: 12 }}>
         <div style={{ fontSize: 13, fontWeight: 700, marginBottom: 10 }}>Quantity</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
