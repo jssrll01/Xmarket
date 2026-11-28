@@ -6,10 +6,7 @@ import BackToTop from '../components/BackToTop';
 import { SHOWCASE_PAGES } from './showcaseConfig';
 import WalletBar from '../components/WalletBar';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  Search, X, ShoppingCart, Bell, ChevronDown, Check, Menu,
-  Store, HelpCircle, MoreHorizontal, BadgeCheck, PackageSearch, User, Heart
-, Settings, LogOut , Zap , Percent, SlidersHorizontal, Sparkles, MessageSquare, Gift } from 'lucide-react';
+import { Search, X, ShoppingCart, Bell, ChevronDown, Check, Menu, Store, HelpCircle, MoreHorizontal, BadgeCheck, PackageSearch, User, Heart, Settings, LogOut, SlidersHorizontal, Sparkles, MessageSquare } from 'lucide-react';
 import { fetchProducts, fetchProductStatsMap } from '../lib/products';
 import { supabase as bannerDb } from '../lib/supabase';
 import { sortByStock, isOutOfStock } from '../lib/stock';
@@ -537,55 +534,7 @@ export default function Home() {
 
       {/* Quick-access buttons */}
       <PillRow>
-        <Link to="/xmall" className="pill" style={{ ...pillStyle, flexShrink: 0, scrollSnapAlign: 'start' }}>
-          <div style={{
-            width: 34, height: 34, borderRadius: 10,
-            background: 'linear-gradient(135deg, #DC2626, #F59E0B)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-          }}>
-            <Store size={16} color="#fff" />
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 13, fontWeight: 800, whiteSpace: 'nowrap' }}>XMALL</div>
-          </div>
-        </Link>
-        <Link to="/flash-sale" className="pill" style={{ ...pillStyle, flexShrink: 0, scrollSnapAlign: 'start' }}>
-          <div style={{
-            width: 34, height: 34, borderRadius: 10,
-            background: 'linear-gradient(135deg, #F59E0B, #DC2626)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-          }}>
-            <Zap size={16} color="#fff" />
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 13, fontWeight: 800, whiteSpace: 'nowrap' }}>Flash Sale</div>
-          </div>
-        </Link>
-        <Link to="/savemore" className="pill" style={{ ...pillStyle, flexShrink: 0, scrollSnapAlign: 'start' }}>
-          <div style={{
-            width: 34, height: 34, borderRadius: 10,
-            background: 'linear-gradient(135deg, #10B981, #059669)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-          }}>
-            <Percent size={16} color="#fff" />
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 13, fontWeight: 800, whiteSpace: 'nowrap' }}>Save More</div>
-          </div>
-        </Link>
-        <Link to="/bundles" className="pill" style={{ ...pillStyle, flexShrink: 0, scrollSnapAlign: 'start' }}>
-          <div style={{
-            width: 34, height: 34, borderRadius: 10,
-            background: 'linear-gradient(135deg, #2563EB, #7C3AED)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
-          }}>
-            <Gift size={16} color="#fff" />
-          </div>
-          <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: 13, fontWeight: 800, whiteSpace: 'nowrap' }}>Bundle Deals</div>
-          </div>
-        </Link>
-        {['payday-sale','pre-loved','groceries','fashion','sports-outdoors','books-stationery']
+        {[]
           .map(k => SHOWCASE_PAGES.find(x => x.key === k)).filter(Boolean)
           .map(({ path, label, gradient, Icon }) => (
           <Link key={path} to={path} className="pill" style={{ ...pillStyle, flexShrink: 0, scrollSnapAlign: 'start' }}>
