@@ -278,14 +278,12 @@ export default function Checkout() {
     try {
       // Base required fields
       const requiredFields = ['fullName', 'mobile', 'email'];
-      if (gift.on) requiredFields.push('address', 'province', 'city', 'barangay', 'postalCode');
+      
       if (gift.on && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((gift.email || '').trim())) {
         showToast("Enter your friend's XMARKET email for the gift");
         return;
       }
-      if (form.delivery === 'express' || form.delivery === 'doortodoor') {
-        requiredFields.push('address', 'province', 'city', 'barangay', 'postalCode');
-      }
+      
       const missingFields = requiredFields.filter(k => !form[k] || !form[k].trim());
 
       // Receipt required for GCash/Maya/GoTyme
@@ -490,25 +488,10 @@ export default function Checkout() {
         </div>
       )}
 
-      {!allInstant && (
-      <div className="card" style={{ padding: 16, marginBottom: 12,
-        border: missing.some(k => ['address', 'province', 'city', 'barangay', 'postalCode', 'fullName', 'mobile'].includes(k)) ? '1px solid #DC2626' : undefined }}>
-        <h3 style={{ marginBottom: 8 }}>Delivery Address</h3>
-        {input('fullName', 'Full Name')}
-        {input('mobile', 'Mobile Number', 'tel')}
-        {input('address', 'Street / House No.')}
-        {input('barangay', 'Barangay')}
-        {input('city', 'City / Municipality')}
-        {input('province', 'Province')}
-        {input('postalCode', 'Postal Code')}
-        {input('landmark', 'Nearest Landmark (optional)')}
-      </div>
-      )}
-
       <div className="card" style={{ padding: 16, marginBottom: 12 }}>
         <h3 style={{ marginBottom: 8 }}>Order Details</h3>
-        {allInstant && input('fullName', 'Full Name')}
-        {allInstant && input('mobile', 'Mobile Number', 'tel')}
+        {input('fullName', 'Full Name')}
+        {input('mobile', 'Mobile Number', 'tel')}
         {input('email', 'Email Address', 'email')}
       </div>
 
