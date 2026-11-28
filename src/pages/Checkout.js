@@ -1,10 +1,10 @@
-import SpendMilestone from '../components/fx/SpendMilestone';
 import { money } from '../lib/currency';
 import { useCfg, loadPayments, loadDeliveries } from '../lib/cfg';
 import { useBlocked, payBlocked } from '../lib/killSwitch';
 import { rpcPin } from '../lib/pinBus';
 import OrderTotals from '../components/OrderTotals';
 import { itemDiscount, loadDiscountRules } from '../lib/discount';
+import { useVip } from '../lib/vip';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, AlertCircle, X, CheckCircle2, Upload, Zap, MapPin, ChevronRight } from 'lucide-react';
@@ -72,6 +72,7 @@ export default function Checkout() {
   const DELIVERIES = DELIVERIES_ALL.filter((d) => !blockedDel.has(d.id));
   const { items, dispatch } = useCart();
   const { user, loading: authLoading, profile } = useAuth();
+  const { isVip } = useVip();
   const { show: showToast } = useToast();
   const navigate = useNavigate();
 
@@ -79,7 +80,7 @@ export default function Checkout() {
 
   const [form, setForm] = useState({
     fullName: '', mobile: '', email: '', address: '', landmark: '', province: '',
-    city: '', barangay: '', postalCode: '', instructions: '', note: '',
+    city: '', barangay: '', postalCode: '', instructions: '',
     payment: 'gcash',
     delivery: 'doortodoor'
   });
@@ -133,12 +134,9 @@ export default function Checkout() {
   }, [allInstant, form.delivery]);
 
 
-  useEffect(() => {
-    if (allInstant) setForm(f => ({ ...f, delivery: 'instant' }));
-  }, [allInstant]);
 
   const subtotal = items.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
-  const productDiscount = items.reduce((t, i) => t + itemDiscount(i.price, i.quantity, discountTiers), 0);
+  const productDiscount = isVip ? items.reduce((t, i) => t + itemDiscount(i.price, i.quantity, discountTiers), 0) : 0;
   const promoDiscount = computeDiscount(promo, subtotal - productDiscount);
   const xcardDiscount = Math.min(xcardValue, Math.max(0, subtotal - productDiscount - promoDiscount));
   const discount = productDiscount + promoDiscount + xcardDiscount;
@@ -160,6 +158,12 @@ export default function Checkout() {
   useEffect(() => {
     if (user?.email) setForm(f => (f.email ? f : { ...f, email: user.email }));
   }, [user]);
+
+  useEffect(() => {
+    if (!profile) return;
+    const nm = [profile.first_name, profile.last_name].filter(Boolean).join(' ').trim() || String(profile.full_name || '').trim();
+    setForm(f => ({ ...f, fullName: f.fullName || nm, mobile: f.mobile || String(profile.phone || '') }));
+  }, [profile]);
 
   const goBack = () => {
     const idx = window.history.state?.idx ?? 0;
@@ -338,7 +342,7 @@ export default function Checkout() {
 
         if (oErr) throw oErr;
         if (!res || !res.ok) throw new Error(res?.error || 'Failed to place order');
-        setPlaced({ subtotal: Number(res.subtotal) || 0, discount: Number(res.discount) || 0, shipping: Number(res.shipping) || 0 });
+        setPlaced({ subtotal: Number(res.subtotal) || 0, discount: Number(res.discount) || 0, shipping: Number(res.shipping) || 0, payLabel: paymentLabel, delLabel: deliveryLabel });
         if (res.digital) getFiles(payloadItems.length).then((fs) => { setDlFiles(fs); fs.forEach((f, i) => setTimeout(() => startDownload(f), i * 900)); });
 
 // Upload receipt straight to Cloudinary (unsigned) and save the link on the order
@@ -384,7 +388,7 @@ export default function Checkout() {
     return (
       <div style={{ marginBottom: 10 }}>
         <label>{label} *</label>
-        <input type={type} value={form[k]} onChange={e => upd(k, e.target.value)}
+        <input type={type} value={form[k]} onChange={e => upd(k, e.target.value)} maxLength={k === 'fullName' ? 80 : k === 'mobile' ? 20 : undefined}
           style={{ width: '100%', padding: 10, marginTop: 4,
             borderColor: isErr ? '#DC2626' : undefined }} />
       </div>
@@ -393,9 +397,9 @@ export default function Checkout() {
 
   if (success) {
     return (
-      <div style={{ minHeight: '100vh', padding: '40px 24px', color: 'var(--text)',
+      <div style={{ minHeight: '100vh', padding: '72px 24px 40px', color: 'var(--text)',
         display: 'flex', flexDirection: 'column', alignItems: 'center',
-        justifyContent: 'center', textAlign: 'center', animation: 'fadeIn 0.4s ease' }}>
+        justifyContent: 'flex-start', textAlign: 'center' }}>
         <div style={{
           width: 96, height: 96, borderRadius: '50%',
           background: 'var(--card)', border: '2px solid var(--primary)',
@@ -421,10 +425,6 @@ export default function Checkout() {
               <span style={{ color: 'var(--text-dim)' }}>Subtotal</span>
               <span style={{ fontWeight: 700 }}>{money(placed.subtotal, 'tofixed')}</span>
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
-              <span style={{ color: 'var(--text-dim)' }}>Discount</span>
-              <span style={{ fontWeight: 700 }}>-{money(placed.discount, 'tofixed')}</span>
-            </div>
           </>)}
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
             <span style={{ color: 'var(--text-dim)' }}>Total</span>
@@ -432,11 +432,11 @@ export default function Checkout() {
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
             <span style={{ color: 'var(--text-dim)' }}>Payment</span>
-            <span style={{ fontWeight: 700 }}>{selectedPayment?.label}</span>
+            <span style={{ fontWeight: 700 }}>{placed?.payLabel}</span>
           </div>
           <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13, marginTop: 6 }}>
             <span style={{ color: 'var(--text-dim)' }}>Delivery</span>
-            <span style={{ fontWeight: 700 }}>{selectedDelivery?.label}</span>
+            <span style={{ fontWeight: 700 }}>{placed?.delLabel}</span>
           </div>
         </div>
 
@@ -546,11 +546,6 @@ export default function Checkout() {
         {allInstant && input('fullName', 'Full Name')}
         {allInstant && input('mobile', 'Mobile Number', 'tel')}
         {input('email', 'Email Address', 'email')}
-        <div>
-          <label>Note (optional)</label>
-          <textarea value={form.note} onChange={e => upd('note', e.target.value)}
-            style={{ width: '100%', padding: 10, marginTop: 4 }} rows="2" />
-        </div>
       </div>
 
       {pickerOpen && (
@@ -707,8 +702,7 @@ export default function Checkout() {
         )}
 
         <h3 style={{ marginBottom: 8 }}>Order Summary</h3>
-        <SpendMilestone current={discount} />
-        <OrderTotals hideShipping showItems items={items} subtotal={subtotal} productDiscount={productDiscount} discountTiers={discountTiers} promoDiscount={promoDiscount} xcardDiscount={xcardDiscount} shipping={shipping} total={total} />
+        <OrderTotals hideShipping showItems items={items} subtotal={subtotal} shipping={shipping} total={total} />
       </div>
 
       <button onClick={placeOrder} disabled={sending} className="btn-primary"

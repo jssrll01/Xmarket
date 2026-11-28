@@ -1,6 +1,7 @@
 import { money } from '../lib/currency';
 import OrderTotals from '../components/OrderTotals';
 import { itemDiscount, loadDiscountRules } from '../lib/discount';
+import { useVip } from '../lib/vip';
 import { ListRowsSkeleton } from '../components/Skeleton';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -32,7 +33,8 @@ export default function Cart() {
   }, [user, authLoading, navigate]);
 
   const subtotal = items.reduce((sum, i) => sum + (Number(i.price) || 0) * (Number(i.quantity) || 1), 0);
-  const productDiscount = items.reduce((t, i) => t + itemDiscount(i.price, i.quantity, discountTiers), 0);
+  const { isVip } = useVip();
+  const productDiscount = isVip ? items.reduce((t, i) => t + itemDiscount(i.price, i.quantity, discountTiers), 0) : 0;
   const total = Math.max(0, subtotal - productDiscount);
 
   const handleCheckout = () => {
@@ -123,7 +125,7 @@ export default function Cart() {
       ))}
 
       <div className="card" style={{ padding: 16, marginTop: 12 }}>
-        <OrderTotals hideShipping items={items} subtotal={subtotal} productDiscount={productDiscount} discountTiers={discountTiers} total={total} />
+        <OrderTotals hideShipping items={items} subtotal={subtotal} total={total} />
       </div>
 
       <button onClick={handleCheckout} disabled={going} className="btn-primary"
