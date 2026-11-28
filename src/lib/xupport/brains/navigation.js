@@ -119,8 +119,8 @@ export default [
   {
     id: 'navigation_addresses',
     keywords: ['addresses', 'my addresses', 'delivery addresses', 'address book'],
-    answer: "Open Address Settings to add, edit, remove, or select saved delivery addresses.",
-    links: [{ label: 'Addresses', to: '/settings/addresses' }],
+    answer: "Saved addresses are no longer available. Enter your delivery address at Checkout when you place an order.",
+    links: [{ label: 'Checkout', to: '/checkout' }],
   },
   {
     id: 'navigation_security',

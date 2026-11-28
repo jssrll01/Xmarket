@@ -170,8 +170,8 @@ export default [
   {
     id: 'intent_address',
     keywords: ['delivery address', 'change address', 'wrong address', 'add address', 'my address', 'address settings', 'paano mag change address', 'palit address', 'maling address', 'saan address'],
-    answer: "You can manage saved delivery addresses through your account settings. For an existing order, address changes may depend on the order's current status.",
-    links: [{ label: 'Addresses', to: '/settings/addresses' }],
+    answer: "Saved addresses are no longer available. Enter your delivery address at Checkout when you place an order. For an existing order, address changes may depend on the order's current status.",
+    links: [{ label: 'Checkout', to: '/checkout' }],
   },
   {
     id: 'intent_return',
