@@ -529,31 +529,6 @@ export default function Checkout() {
         )}
       </div>
 
-      {!allInstant && (
-      <div className="card" style={{ padding: 16, marginBottom: 12 }}>
-        <h3 style={{ marginBottom: 8 }}>Delivery Method</h3>
-        {availableDeliveries.map(d => {
-          const isDisabled = allInstant && d.id !== 'instant';
-          return (
-            <label key={d.id} style={{
-              display: 'block', marginBottom: 6, fontSize: 14,
-              color: isDisabled ? 'var(--text-dim)' : 'var(--text)',
-              opacity: isDisabled ? 0.4 : 1,
-              cursor: isDisabled ? 'not-allowed' : 'pointer',
-            }}>
-              <input type="radio"
-                checked={form.delivery === d.id}
-                disabled={isDisabled}
-                onChange={() => { if (!isDisabled) upd('delivery', d.id); }}
-                style={{ marginRight: 8 }} />
-              {d.label}
-            </label>
-          );
-        })}
-        {selectedDelivery && <InfoNote text={selectedDelivery.note} />}
-      </div>
-      )}
-
       {['gcash', 'maya', 'gotyme'].includes(form.payment) && (
         <div className="card" style={{ padding: 16, marginBottom: 12 }}>
           <h3 style={{ marginBottom: 8 }}>Payment Receipt</h3>
