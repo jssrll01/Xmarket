@@ -1,5 +1,6 @@
 import { money } from '../lib/currency';
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { supabase } from '../lib/supabase';
 import { bus } from '../lib/pinBus';
 
@@ -84,9 +85,13 @@ export default function PinHost() {
 
   useEffect(() => {
     bus.ask = async (resolve) => {
-      const { data } = await supabase.rpc('xwallet_pin_status');
+      let mode = 'verify';
+      try {
+        const { data } = await supabase.rpc('xwallet_pin_status');
+        if (data && data.ok && !data.has_pin) mode = 'set';
+      } catch (e) { /* show the PIN entry anyway */ }
       setPin('');
-      setReq({ resolve, mode: data && data.ok && !data.has_pin ? 'set' : 'verify' });
+      setReq({ resolve, mode });
     };
     bus.receipt = (r) => setRc(r);
     return () => { bus.ask = null; bus.receipt = null; };
@@ -109,7 +114,7 @@ export default function PinHost() {
     const a = document.createElement('a'); a.href = img.url; a.download = rc.receipt_no + '.png'; a.click();
   };
 
-  return (
+  return createPortal(
     <>
       {req && (
         <div style={box}><div style={card}>
@@ -135,6 +140,7 @@ export default function PinHost() {
           <button onClick={() => setRc(null)} style={{ width: '100%', marginTop: 8, padding: 10, color: 'var(--muted)', fontWeight: 700 }}>Close</button>
         </div></div>
       )}
-    </>
+    </>,
+    document.body
   );
 }
