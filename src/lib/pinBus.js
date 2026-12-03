@@ -11,7 +11,7 @@ const needsPin = (r) => {
   return /\bpin\b/i.test(m) && !/(wrong|incorrect|invalid|locked|too many|not match)/i.test(m)
 }
 export async function rpcPin(name, args) {
-  if (name === 'create_order' && args && args.p_payment === 'xwallet') {
+  if ((name === 'create_order' && args && args.p_payment === 'xwallet') || name === 'market_buy') {
     const pin0 = await askPin();
     if (pin0 === null || pin0 === undefined) return { data: { ok: false, error: 'Cancelled' }, error: null };
     return supabase.rpc(name, { ...args, p_pin: pin0 });
